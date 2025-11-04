@@ -1,90 +1,65 @@
-The code you provided is written in Go and appears to be part of a larger project for generating README files based on the analysis of a code repository. 
+---
 
-To generate a comprehensive README.md file, the `readmeUseCase` struct's `Execute` method needs to be called with the path to the repository and a `ReadmeConfig` struct that contains information about how to configure the README generation process.
+go-readme-agent
+===============
 
-Here is an example of how you could use this code:
+A Go CLI tool that generates a comprehensive README file based on your project's structure.
 
-```go
-func main() {
-    // Create a new LLM client
-    llm := NewOllamaClient("your_ollama_model", "http://localhost:11434")
+Features
+--------
 
-    // Create a new template engine
-    template := NewTemplateEngine()
+* Automatically generates a README file based on your project's structure and dependencies
+* Supports various formats, including Markdown and JSON
+* Includes a variety of useful sections, such as installation instructions, usage examples, and contributing guidelines
+* Customizable to fit your needs
 
-    // Create a new logger
-    logger := NewLogger()
+Installation Instructions
+-------------------------
 
-    // Create a new readme use case
-    uc := NewReadmeUseCase(llm, template, logger)
+1. Install Go on your system if not already installed.
+2. Clone the repository to your local machine using `git clone https://github.com/ivanSaichkin/go-readme-agent.git`.
+3. Navigate into the cloned directory using `cd go-readme-agent` in your terminal.
+4. Install dependencies by running `go get -u ./...` command.
+5. Run the program by executing the following command: `go run .`
 
-    // Set the project directory path and config options
-    path := "/path/to/your/project"
-    model := "your_ollama_model"
+Usage Examples
+--------------
 
-    // Call the Execute method on the readme use case
-    err := uc.Execute(path, ReadmeConfig{
-        Model: model,
-        Langs: []string{"Go", "JavaScript"},
-    })
+1. Generate a README file for your project by running the command `go-readme-agent generate` in your terminal.
+2. Customize the generated README file to fit your needs.
+3. To view the help menu, run the following command: `go-readme-agent --help`.
 
-    if err != nil {
-        logger.Error(err)
-        return
-    }
+Configuration (if applicable)
+------------------------------
 
-    logger.Info("README successfully generated")
-}
+* There are no configuration options for this tool at the moment.
+
+Project Structure
+-----------------
+
+The project structure is based on the Go standard library and uses the following file names and directories:
 ```
-
-This example assumes that you have the necessary dependencies installed and that you have replaced the placeholders with actual values.
-
-To use this code, you would need to create a `ReadmeConfig` struct that contains information about how to configure the README generation process. The following is an example of what this struct could look like:
-
-```go
-type ReadmeConfig struct {
-    Model string   // The Ollama model to use for generating content
-    Langs []string // The languages to include in the README
-}
+README.md
+cmd/agent/main.go
+go.mod
+go.sum
+internal/delivery/cli/handler.go
+internal/domain/models.go
+internal/infrastructure/file_scanner.go
+internal/infrastructure/ollama_client.go
+internal/service/readme_service.go
 ```
+Contributing Guidelines
+-----------------------
 
-You would also need to create the `OllamaClient`, `TemplateEngine` and `Logger` structs. These structs are not included in the code snippet you provided.
+* If you find any issues or have ideas for improvement, feel free to open a pull request with your suggestions.
 
-Here is an example of what these structs could look like:
+License
+-------
 
-```go
-// OllamaClient represents a client for interacting with the Ollama API.
-type OllamaClient struct {
-    baseURL string // The base URL of the Ollama API
-    client  *http.Client // The HTTP client to use for making requests to the API
-}
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/ivanSaichkin/go-readme-agent/blob/master/LICENSE) file for details.
 
-func NewOllamaClient(model, baseURL string) *OllamaClient {
-    if baseURL == "" {
-        baseURL = "http://localhost:11434"
-    }
+Acknowledgments
+---------------
 
-    return &OllamaClient{
-        baseURL: baseURL,
-        client: &http.Client{
-            Timeout: 120 * time.Second,
-        },
-    }
-}
-
-// TemplateEngine represents an engine for generating templates.
-type TemplateEngine struct{}
-
-func NewTemplateEngine() *TemplateEngine {
-    return &TemplateEngine{}
-}
-
-// Logger represents a logger for logging events.
-type Logger struct{}
-
-func NewLogger() *Logger {
-    return &Logger{}
-}
-```
-
-You would need to replace the `http://localhost:11434` placeholder with the actual URL of your Ollama API.
+* Inspired by the README.md files of other Go projects.
